@@ -207,7 +207,7 @@ function buildKettlebell() {
       kind: 'Kracht', title: `Training ${w}`, workout: w, short: `Kracht ${w}`, detail: '8 oefeningen · ± 50 min',
     });
     // Tot en met 30 november: ma, wo en vr kettlebell (25 nov bleef kettlebell).
-    // Vanaf 1 december op verzoek: maandag kettlebell, woensdag Training A, zaterdag Training B.
+    // Vanaf 1 december op verzoek: maandag kettlebell, woensdag Training A, vrijdag Training B.
     const NEW_FROM = '2026-12-01';
     const plan = [
       { d: 0, s: kb(1) },
@@ -217,7 +217,7 @@ function buildKettlebell() {
     const later = [
       { d: 0, s: kb(1) },
       { d: 2, s: ab('A', 'wo') },
-      { d: 5, s: ab('B', 'za') },
+      { d: 4, s: ab('B', 'vr') },
     ].map(({ d, s }) => ({ ...s, date: addDays(monday, d) })).filter((s) => s.date >= NEW_FROM);
     sessions.push(...plan, ...later);
   }
@@ -230,7 +230,7 @@ function buildKettlebell() {
     end: sessions[sessions.length - 1].date,
     weeks: 8,
     perWeek: 3,
-    days: 'ma kettlebell · wo Training A · za Training B',
+    days: 'ma kettlebell · wo Training A · vr Training B',
     phase: () => 'Accumulatie: volume maken',
     sessions,
     workouts: { KB: KB_EXERCISES },
