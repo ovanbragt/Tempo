@@ -191,30 +191,35 @@ export const KB_EXERCISES = [
 
 function buildKettlebell() {
   const sessions = [];
-  const days = [0, 2, 4]; // ma, wo, vr
   for (let week = 1; week <= 8; week++) {
     const monday = addDays('2026-11-23', (week - 1) * 7); // op verzoek een week later gestart
     const pu = PUSHUP_REPS[week - 1];
     const exercises = KB_EXERCISES.map((e) => (e.id === 'kb-pushup'
       ? { ...e, reps: String(pu), advice: `Doel week ${week}: 10 sets van ${pu} goede herhalingen, om en om met de swings.${pu < 10 ? ' Elke week één herhaling meer.' : ''}` }
       : e));
-    days.forEach((d, i) => {
-      // Op verzoek (25 nov 2026): woensdag Full Body Training A en B om en om in plaats van kettlebell.
-      // Week 1 (25 nov) bleef kettlebell; A/B begint op woensdag 2 december.
-      if (d === 2 && week >= 2) {
-        const w = week % 2 === 0 ? 'A' : 'B';
-        sessions.push({
-          id: `kb-${week}-wo${w}`, planId: 'kettlebell-p1', sport: 'strength', week, date: addDays(monday, d),
-          kind: 'Kracht', title: `Training ${w}`, workout: w, short: `Kracht ${w}`, detail: '8 oefeningen · ± 50 min',
-        });
-        return;
-      }
-      sessions.push({
-        id: `kb-${week}-${i + 1}`, planId: 'kettlebell-p1', sport: 'strength', week, date: addDays(monday, d),
-        kind: 'Kracht', title: 'Kettlebell', workout: 'KB', short: 'Kettlebell',
-        detail: `Swing 10×10 · push-up 10×${pu} · goblet squat 10×10 · ± 35 min`, exercises,
-      });
+    const kb = (i) => ({
+      id: `kb-${week}-${i}`, planId: 'kettlebell-p1', sport: 'strength', week,
+      kind: 'Kracht', title: 'Kettlebell', workout: 'KB', short: 'Kettlebell',
+      detail: `Swing 10×10 · push-up 10×${pu} · goblet squat 10×10 · ± 35 min`, exercises,
     });
+    const ab = (w, tag) => ({
+      id: `kb-${week}-${tag}${w}`, planId: 'kettlebell-p1', sport: 'strength', week,
+      kind: 'Kracht', title: `Training ${w}`, workout: w, short: `Kracht ${w}`, detail: '8 oefeningen · ± 50 min',
+    });
+    // Tot en met 30 november: ma, wo en vr kettlebell (25 nov bleef kettlebell).
+    // Vanaf 1 december op verzoek: maandag kettlebell, woensdag Training A, zaterdag Training B.
+    const NEW_FROM = '2026-12-01';
+    const plan = [
+      { d: 0, s: kb(1) },
+      { d: 2, s: kb(2) },
+      { d: 4, s: kb(3) },
+    ].map(({ d, s }) => ({ ...s, date: addDays(monday, d) })).filter((s) => s.date < NEW_FROM);
+    const later = [
+      { d: 0, s: kb(1) },
+      { d: 2, s: ab('A', 'wo') },
+      { d: 5, s: ab('B', 'za') },
+    ].map(({ d, s }) => ({ ...s, date: addDays(monday, d) })).filter((s) => s.date >= NEW_FROM);
+    sessions.push(...plan, ...later);
   }
   return {
     id: 'kettlebell-p1',
@@ -225,7 +230,7 @@ function buildKettlebell() {
     end: sessions[sessions.length - 1].date,
     weeks: 8,
     perWeek: 3,
-    days: 'ma en vr kettlebell · wo Training A en B om en om',
+    days: 'ma kettlebell · wo Training A · za Training B',
     phase: () => 'Accumulatie: volume maken',
     sessions,
     workouts: { KB: KB_EXERCISES },
