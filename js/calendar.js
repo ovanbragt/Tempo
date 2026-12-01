@@ -40,7 +40,7 @@ function monthGrid(year, month, selected, today) {
   for (let n = 1; n <= daysInMonth; n++) {
     const d = D.iso(new Date(year, month, n));
     const ss = sessionsOn(d).filter((s) => show(s.sport));
-    const extra = logsOn(d).filter((l) => !l.sessionId && show(l.sport));
+    const extra = logsOn(d).filter((l) => (!l.sessionId || !sessionById(l.sessionId)) && show(l.sport));
     const dots = [
       ...ss.map((s) => (logForSession(s.id) ? `<b style="color:${SPORTS[s.sport].color}">${icon('check', 10)}</b>` : `<i style="background:${SPORTS[s.sport].color}"></i>`)),
       ...extra.map((l) => `<b style="color:${SPORTS[l.sport].color}">${icon('check', 10)}</b>`),
@@ -114,7 +114,7 @@ export function viewCalendar(parts) {
   const prevMonth = D.iso(new Date(year, month - 1, 1));
   const nextMonth = D.iso(new Date(year, month + 1, 1));
   const items = sessionsOn(selected).filter((s) => show(s.sport));
-  const extra = logsOn(selected).filter((l) => !l.sessionId && show(l.sport));
+  const extra = logsOn(selected).filter((l) => (!l.sessionId || !sessionById(l.sessionId)) && show(l.sport));
   const moving = ui.moving ? sessionById(ui.moving) : null;
   const weekNo = (() => {
     const run = state.plans.find((p) => p.id === 'domloop');

@@ -11,85 +11,70 @@ export const SPORTS = {
 
 // ---------- Hardlopen: Dom tot Domloop 2027 ----------
 // Per week: [zondag, long run, long-km, interval, interval-km (werkdeel), easy run, easy-km]
+// Op verzoek (1 dec 2026) opnieuw begonnen bij week 1, ingekort tot 16 weken zodat het eindigt op de Domloop.
+// Indeling: di interval, do easy run, zo long run. Rustweken: 4, 8 en 12 (met de toetsen in week 8 en 12).
+// Per week: [interval, interval-km (werkdeel), interval-detail, easy, easy-km, long, long-km]
 const DOMLOOP_WEEKS = [
-  ['2026-10-11', '10 km', 10, '6 × 400 m op 5:35–5:45, 200 m dribbelen', 2.4, '6 km', 6],
-  ['2026-10-18', '11 km', 11, '4 × 800 m op 5:50–5:55, 2 min pauze', 3.2, '6 km', 6],
-  ['2026-10-25', '12 km', 12, '8 × 400 m op 5:35–5:40, 200 m dribbelen', 3.2, '7 km', 7],
-  ['2026-11-01', '13 km', 13, '4 × 1 km op 5:55–6:00, 2 min pauze', 4, '7 km', 7],
-  ['2026-11-08', '9 km', 9, '6 × 400 m op 5:30–5:40, 200 m dribbelen', 2.4, '5 km', 5],
-  ['2026-11-15', '12 km', 12, '5 × 800 m op 5:45–5:50, 2 min pauze', 4, '7 km', 7],
-  ['2026-11-22', '13 km', 13, '8 × 400 m op 5:30–5:40, 200 m dribbelen', 3.2, '6 km', 6],
-  ['2026-11-29', '14 km', 14, '5 × 800 m op 5:40–5:45, 2 min pauze', 4, '7 km', 7],
-  ['2026-12-06', '14 km', 14, '10 × 400 m op 5:30, 200 m dribbelen', 4, '7 km', 7],
-  ['2026-12-13', '15 km', 15, '4 × 1 km op 5:45, 2 min pauze', 4, '8 km', 8],
-  ['2026-12-20', '10 km', 10, '6 × 400 m op 5:30, 200 m dribbelen', 2.4, '6 km', 6],
-  ['2026-12-27', '5 km-test: 2 km inlopen, 5 km voluit, 1 km uitlopen', 8, '6 × 800 m op 5:35–5:40, 2 min pauze', 4.8, '7 km', 7],
-  ['2027-01-03', '13 km', 13, '5 × 1 km op 5:35–5:40, 2 min pauze', 5, '7 km', 7],
-  ['2027-01-10', '14 km, laatste 2 km op 5:45', 14, '3 × 2 km op 5:45, 3 min pauze', 6, '8 km', 8],
-  ['2027-01-17', '15 km, laatste 3 km op 5:45', 15, '6 × 1 km op 5:30, 2 min pauze', 6, '8 km', 8],
-  ['2027-01-24', '11 km', 11, '8 × 400 m op 5:15–5:20, 200 m dribbelen', 3.2, '6 km', 6],
-  ['2027-01-31', '16 km, laatste 3 km op 5:40', 16, '4 × 1,5 km op 5:30, 2:30 min pauze', 6, '8 km', 8],
-  ['2027-02-07', '10 km-test: 2 km inlopen, 10 km voluit, 1 km uitlopen', 13, '8 × 400 m op 5:15–5:20, 200 m dribbelen', 3.2, '7 km', 7],
-  ['2027-02-14', '16 km, laatste 4 km op 5:35', 16, '3 × 2 km op 5:30, 3 min pauze', 6, '8 km', 8],
-  ['2027-02-21', '20 km rustig (lukt het niet, stop bij 18 km)', 20, '5 × 1 km op 5:20–5:25, 2 min pauze', 5, '8 km', 8],
-  ['2027-02-28', '16 km met 3 × 3 km op 5:30, 1 km rustig ertussen', 16, '2 × 3 km op 5:30, 3 min pauze', 6, '8 km', 8],
-  ['2027-03-07', '12 km, laatste 3 km op 5:30', 12, '4 × 1 km op 5:30, 2 min pauze', 4, '6 km', 6],
-  ['2027-03-14', '8 km rustig', 8, '3 × 1 km op 5:30, 2 min pauze', 3, '4 km + 4 × 100 m versnellen', 4],
+  ['6 × 400 m', 2.4, 'op 5:35–5:45, 200 m dribbelen', '6 km', 6, '10 km', 10],
+  ['4 × 800 m', 3.2, 'op 5:50–5:55, 2 min pauze', '6 km', 6, '11 km', 11],
+  ['8 × 400 m', 3.2, 'op 5:35–5:40, 200 m dribbelen', '7 km', 7, '12 km', 12],
+  ['6 × 400 m', 2.4, 'op 5:30–5:40, 200 m dribbelen', '5 km', 5, '9 km', 9],
+  ['5 × 800 m', 4, 'op 5:40–5:45, 2 min pauze', '7 km', 7, '13 km', 13],
+  ['10 × 400 m', 4, 'op 5:30, 200 m dribbelen', '7 km', 7, '14 km', 14],
+  ['4 × 1 km', 4, 'op 5:45, 2 min pauze', '8 km', 8, '15 km', 15],
+  ['6 × 400 m', 2.4, 'op 5:30, 200 m dribbelen', '6 km', 6, '5 km-test: 2 km inlopen, 5 km voluit, 1 km uitlopen', 8],
+  ['5 × 1 km', 5, 'op 5:35–5:40, 2 min pauze', '7 km', 7, '14 km, laatste 2 km op 5:45', 14],
+  ['3 × 2 km', 6, 'op 5:45, 3 min pauze', '8 km', 8, '15 km, laatste 3 km op 5:45', 15],
+  ['6 × 1 km', 6, 'op 5:30, 2 min pauze', '8 km', 8, '16 km, laatste 3 km op 5:40', 16],
+  ['8 × 400 m', 3.2, 'op 5:15–5:20, 200 m dribbelen', '6 km', 6, '10 km-test: 2 km inlopen, 10 km voluit, 1 km uitlopen', 13],
+  ['3 × 2 km', 6, 'op 5:30, 3 min pauze', '8 km', 8, '19 km rustig (lukt het niet, stop bij 18 km)', 19],
+  ['5 × 1 km', 5, 'op 5:20–5:25, 2 min pauze', '8 km', 8, '16 km met 3 × 3 km op 5:30, 1 km rustig ertussen', 16],
+  ['2 × 3 km', 6, 'op 5:30, 3 min pauze', '6 km', 6, '8 km rustig', 8],
+  ['3 × 1 km', 3, 'op 5:30, 2 min pauze', '4 km + 4 × 100 m versnellen', 4, null, 0],
 ];
-const REST_WEEKS = [5, 11, 16];
+const REST_WEEKS = [4, 8, 12];
+const DOM_START = '2026-12-01'; // dinsdag van week 1
 
 function domloopPhase(week) {
-  if (week <= 6) return 'Fase 1: herstel en basis';
-  if (week <= 12) return 'Fase 2: basis en snelheid';
-  if (week <= 20) return 'Fase 3: racetempo opbouwen';
+  if (week <= 4) return 'Fase 1: herstel en basis';
+  if (week <= 8) return 'Fase 2: basis en snelheid';
+  if (week <= 13) return 'Fase 3: racetempo opbouwen';
   return 'Fase 4: piek en taper';
 }
 
 function buildDomloop() {
   const sessions = [];
-  DOMLOOP_WEEKS.forEach(([sunday, long, longKm, interval, intKm, easy, easyKm], i) => {
+  DOMLOOP_WEEKS.forEach(([interval, intKm, intDetail, easy, easyKm, long, longKm], i) => {
     const week = i + 1;
-    const easyPace = week <= 12 ? '6:50–7:20 min/km' : '6:40–7:10 min/km';
-    const rest = REST_WEEKS.includes(week);
-    const base = { planId: 'domloop', sport: 'run', week, rest };
-    // Olivers indeling: di easy run, do interval, zo long run.
-    // Uitzondering: in de wedstrijdweek (week 23) blijft het interval op dinsdag,
-    // zodat er niet twee dagen voor de wedstrijd nog een zware training staat.
-    const raceWeek = week === 23;
-    const easyDate = addDays(sunday, raceWeek ? 4 : 2);
-    const intDate = addDays(sunday, raceWeek ? 2 : 4);
-    sessions.push({ ...base, id: `dom-${week}-long`, date: sunday, kind: 'Long Run', title: long, km: longKm, detail: long.includes('test') ? 'Vlak parcours, uitgerust starten' : easyPace });
-    sessions.push({ ...base, id: `dom-${week}-easy`, date: easyDate, kind: 'Easy Run', title: easy, km: easyKm, detail: easyPace });
-    sessions.push({ ...base, id: `dom-${week}-int`, date: intDate, kind: 'Interval', title: interval.split(' op ')[0], km: intKm, detail: interval.includes(' op ') ? 'op ' + interval.split(' op ')[1] : interval });
+    const tuesday = addDays(DOM_START, i * 7);
+    const easyPace = week <= 8 ? '6:50–7:20 min/km' : '6:40–7:10 min/km';
+    const base = { planId: 'domloop', sport: 'run', week, rest: REST_WEEKS.includes(week) };
+    // Nieuwe id's (d2-…), zodat oude logs niet aan de nieuwe trainingen gekoppeld raken.
+    sessions.push({ ...base, id: `d2-${week}-int`, date: tuesday, kind: 'Interval', title: interval, km: intKm, detail: intDetail });
+    sessions.push({ ...base, id: `d2-${week}-easy`, date: addDays(tuesday, 2), kind: 'Easy Run', title: easy, km: easyKm, detail: easyPace });
+    if (long) sessions.push({ ...base, id: `d2-${week}-long`, date: addDays(tuesday, 5), kind: 'Long Run', title: long, km: longKm, detail: long.includes('test') ? 'Vlak parcours, uitgerust starten' : easyPace });
   });
-  // Op verzoek (18 nov 2026): alle looptrainingen vanaf maandag 16 november een week later.
-  // Om de wedstrijddatum te houden vervalt rustweek 11 (20–24 dec); vanaf 27 december weer op het oorspronkelijke schema.
-  const SHIFT_FROM = '2026-11-16';
-  const SHIFT_TO = '2026-12-19';
-  for (let i = sessions.length - 1; i >= 0; i--) {
-    if (sessions[i].week === 11) sessions.splice(i, 1);
-    else if (sessions[i].date >= SHIFT_FROM && sessions[i].date <= SHIFT_TO) sessions[i].date = addDays(sessions[i].date, 7);
-  }
-  sessions.push({ id: 'dom-race', planId: 'domloop', sport: 'run', week: 23, date: '2027-03-20', kind: 'Wedstrijd', title: 'Dom tot Domloop · 10 Engelse Mijl', km: 16.1, detail: 'Start 2 km op 5:35, daarna 5:30 min/km', race: true });
+  sessions.push({ id: 'dom-race', planId: 'domloop', sport: 'run', week: 16, date: '2027-03-20', kind: 'Wedstrijd', title: 'Dom tot Domloop · 10 Engelse Mijl', km: 16.1, detail: 'Start 2 km op 5:35, daarna 5:30 min/km', race: true });
   return {
     id: 'domloop',
     sport: 'run',
     name: 'Dom tot Domloop 2027',
     goal: '10 EM (16,1 km) in 1:28:31 · 5:30 min/km',
-    start: '2026-10-11',
+    start: DOM_START,
     end: '2027-03-20',
     raceDate: '2027-03-20',
     raceName: 'Dom tot Domloop',
     goalTitle: '10 EM in 1:28:31',
     goalSec: 5311,
     goalSub: '5:30 min/km · za 20 mrt 2027',
-    weeks: 23,
+    weeks: 16,
     perWeek: 3,
-    days: 'di easy run · do interval · zo long run',
+    days: 'di interval · do easy run · zo long run',
     phase: domloopPhase,
     sessions,
   };
 }
+
 
 // ---------- Kracht: Full Body A/B ----------
 // unilateral: links en rechts apart loggen
@@ -150,12 +135,13 @@ function buildHalfMarathon() {
   const easy = '6:40–7:10 min/km, rustig';
   const s = (id, week, date, kind, title, km, detail, extra = {}) => ({ id: `hm-${id}`, planId: 'hm-amersfoort', sport: 'run', week, date, kind, title, km, detail, ...extra });
   const sessions = [
-    s('24-easy', 24, '2027-03-23', 'Easy Run', '5 km herstel', 5, `${easy}. Benen los na de Domloop, niet versnellen.`),
-    s('24-int', 24, '2027-03-25', 'Interval', '6 × 400 m', 2.4, 'op halvemarathontempo (± 5:45), 200 m dribbelen. Licht: voel of je benen hersteld zijn.'),
-    s('24-long', 24, '2027-03-28', 'Long Run', '14 km, laatste 3 km op 5:45', 14, `${easy}, de laatste 3 km op halvemarathontempo. Oefen drinken en een gel.`),
-    s('25-easy', 25, '2027-03-30', 'Easy Run', '6 km', 6, easy),
-    s('25-int', 25, '2027-04-01', 'Interval', '3 × 1 km', 3, 'op halvemarathontempo (± 5:45), 2 min pauze. Kort en fris, niet harder.'),
-    s('race', 25, '2027-04-04', 'Wedstrijd', 'Halve marathon Amersfoort · 21,1 km', 21.1, 'Eerste 5 km op 5:50, daarna 5:45. Pas na 15 km versnellen als het goed voelt.', { race: true }),
+    // Week 17: dinsdag 3 dagen na de Domloop nog geen interval, maar een herstelloop.
+    s('17-easy', 17, '2027-03-23', 'Easy Run', '5 km herstel', 5, `${easy}. Benen los na de Domloop, niet versnellen.`),
+    s('17-int', 17, '2027-03-25', 'Interval', '6 × 400 m', 2.4, 'op halvemarathontempo (± 5:45), 200 m dribbelen. Licht: voel of je benen hersteld zijn.'),
+    s('17-long', 17, '2027-03-28', 'Long Run', '14 km, laatste 3 km op 5:45', 14, `${easy}, de laatste 3 km op halvemarathontempo. Oefen drinken en een gel.`),
+    s('18-int', 18, '2027-03-30', 'Interval', '3 × 1 km', 3, 'op halvemarathontempo (± 5:45), 2 min pauze. Kort en fris, niet harder.'),
+    s('18-easy', 18, '2027-04-01', 'Easy Run', '5 km + 4 × 100 m versnellen', 5, easy),
+    s('race', 18, '2027-04-04', 'Wedstrijd', 'Halve marathon Amersfoort · 21,1 km', 21.1, 'Eerste 5 km op 5:50, daarna 5:45. Pas na 15 km versnellen als het goed voelt.', { race: true }),
   ];
   return {
     id: 'hm-amersfoort',
@@ -169,10 +155,10 @@ function buildHalfMarathon() {
     goalTitle: 'Halve marathon in ± 2:01',
     goalSec: 7279,
     goalSub: '5:45 min/km · zo 4 apr 2027',
-    weeks: 25,
+    weeks: 18,
     perWeek: 3,
-    days: 'vervolg op de Dom tot Domloop · di easy run · do interval · zo long run',
-    phase: (w) => (w === 24 ? 'Herstel na de Dom tot Domloop' : 'Taper naar de halve marathon'),
+    days: 'vervolg op de Dom tot Domloop · di interval · do easy run · zo long run',
+    phase: (w) => (w === 17 ? 'Herstel na de Dom tot Domloop' : 'Taper naar de halve marathon'),
     sessions,
   };
 }
